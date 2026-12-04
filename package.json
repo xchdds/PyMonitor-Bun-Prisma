@@ -1,0 +1,16 @@
+{
+  "name": "pymonitor-bun-prisma",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build src/server.ts --target=bun --outfile dist/server.mjs"
+  },
+  "dependencies": {
+    "@prisma/composer": "latest",
+    "@prisma/composer-prisma-cloud": "latest"
+  },
+  "devDependencies": {
+    "prisma": "latest"
+  }
+}
