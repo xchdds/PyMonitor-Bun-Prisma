@@ -34,7 +34,7 @@ This repository is intended for Bun + Prisma Composer. Requirements:
    bunx prisma auth login
    bunx prisma deploy
    ```
-3. The first deploy provisions the Postgres database declared in `module.ts`.
+3. The first deploy provisions the Postgres database declared in `module.mjs`.
 4. The CLI prints the public URL. Open it and complete first-run setup if no admin exists.
 5. Set `CRON_TOKEN` in the Prisma project production environment before scheduling checks:
    ```bash
