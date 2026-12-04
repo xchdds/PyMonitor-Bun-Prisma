@@ -6,10 +6,13 @@ const { db } = service.load();
 const sql = new SQL({ url: db.url, max: 3, idleTimeout: 10, prepare: false });
 const PORT = service.port();
 const COOKIE = "pymonitor_session";
-const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomUUID();
-const CRON_TOKEN = process.env.CRON_TOKEN || "";
-const ADMIN_USER = process.env.ADMIN_USER || "admin";
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
+const input = service.input();
+const SESSION_SECRET = input.sessionSecret.expose();
+const CRON_TOKEN = input.cronToken?.expose() ?? "";
+const ADMIN_USER = input.adminUser ?? "admin";
+const ADMIN_PASSWORD = input.adminPassword?.expose() ?? "";
+const TELEGRAM_BOT_TOKEN = input.telegramBotToken?.expose();
+const TELEGRAM_CHAT_ID = input.telegramChatId;
 const CHECK_TIMEOUT = 10000;
 
 const schema = `
@@ -57,7 +60,7 @@ function redirect(path: string, cookie?: string) {
 }
 async function requireUser(req:Request) { return await currentUser(req); }
 async function telegram(text:string) {
- const token=process.env.TELEGRAM_BOT_TOKEN, chat=process.env.TELEGRAM_CHAT_ID;
+ const token=TELEGRAM_BOT_TOKEN, chat=TELEGRAM_CHAT_ID;
  if(!token||!chat) return;
  try { await fetch(`https://api.telegram.org/bot${token}/sendMessage`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({chat_id:chat,text})}); } catch {}
 }
